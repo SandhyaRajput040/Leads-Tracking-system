@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+</head>
+
+<body style="font-family: Arial, sans-serif; margin:0; height:100vh; display:flex; justify-content:center; align-items:center; background:#f4f6f9;">
+
+<div style="background:#ffffff; padding:40px; width:340px; border-radius:10px; box-shadow:0 4px 20px rgba(0,0,0,0.08); text-align:center;">
+
+  <!-- LOGO -->
+  <img src="https://5.imimg.com/data5/SELLER/Logo/2021/4/ZE/KO/TT/41233979/rising-brothers-logo-png-90x90.png" 
+       style="width:70px; margin-bottom:15px;">
+
+  <h2 style="margin-bottom:25px; color:#333; font-weight:600;">Executive Login</h2>
+
+  <input type="text" id="userId" placeholder="Enter Name"
+    style="padding:12px; margin:10px 0; width:100%; border:1px solid #dcdfe6; border-radius:6px; outline:none; font-size:14px;">
+
+  <br>
+
+  <input type="password" id="password" placeholder="Enter Password"
+    style="padding:12px; margin:10px 0; width:100%; border:1px solid #dcdfe6; border-radius:6px; outline:none; font-size:14px;">
+
+  <!-- SHOW PASSWORD -->
+  <div style="text-align:left; margin-top:5px;">
+    <label style="font-size:13px; color:#555; cursor:pointer;">
+      <input type="checkbox" onclick="togglePassword()"> Show Password
+    </label>
+  </div>
+
+  <br>
+
+  <button onclick="login()"
+    style="padding:12px; width:100%; margin-top:10px; background:#0176d3; color:white; border:none; border-radius:6px; cursor:pointer; font-weight:600; font-size:14px;">
+    Login
+  </button>
+
+  <p id="msg" style="margin-top:12px; font-size:13px; color:#d9534f;"></p>
+
+</div>
+
+<script>
+
+function togglePassword() {
+  var passField = document.getElementById("password");
+
+  if (passField.type === "password") {
+    passField.type = "text";
+  } else {
+    passField.type = "password";
+  }
+}
+
+function login() {
+
+  var name = document.getElementById("userId").value.trim();
+  var pass = document.getElementById("password").value.trim();
+
+  if (!name || !pass) {
+    document.getElementById("msg").innerText = "Enter all fields";
+    return;
+  }
+
+  google.script.run.withSuccessHandler(function(res) {
+
+    if (res.status === "success") {
+
+      localStorage.setItem("userName", res.name);
+      localStorage.setItem("category", res.category);
+
+      window.location.href = "https://script.google.com/macros/s/AKfycbxfrhxpUKRmS_v7g-FUY2OoieQXTVImjaB63XDiVcTzYgO3CpoAwdpu3_8zPAJVChv7/exec?page=dashboard";
+
+    } else {
+      document.getElementById("msg").innerText = "Invalid login";
+    }
+
+  }).loginUser(name, pass);
+}
+
+</script>
+
+</body>
+</html>
